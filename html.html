@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNotes | College Notes Sharing Portal</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>🎓 CampusNotes</h2>
+    <p>Student Learning Portal</p>
+
+    <nav>
+        <button onclick="showPage('dashboard')">🏠 Dashboard</button>
+        <button onclick="showPage('browse')">📚 Browse Notes</button>
+        <button onclick="showPage('upload')">📤 Upload Notes</button>
+        <button onclick="openCategory('Question Bank')">📋 Question Banks</button>
+        <button onclick="openCategory('Previous Year Paper')">📄 Previous Year Papers</button>
+        <button onclick="showPage('saved')">🔖 Saved Notes</button>
+        <button onclick="toggleTheme()">🌙 Change Theme</button>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h2>College Notes Sharing Portal</h2>
+            <p>Learn, Share and Grow Together</p>
+        </div>
+        <span>🎓 Student Portal</span>
+    </header>
+
+    <section id="dashboard" class="page">
+
+        <div class="welcome">
+            <h1>Welcome to CampusNotes!</h1>
+            <p>Access and share academic study materials easily.</p>
+            <button onclick="showPage('upload')">Upload Your Notes</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Notes</h3>
+                <h1 id="totalNotes">0</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Subjects</h3>
+                <h1 id="totalSubjects">0</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Downloads</h3>
+                <h1 id="totalDownloads">0</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Saved Notes</h3>
+                <h1 id="totalSaved">0</h1>
+            </div>
+        </div>
+
+        <h2>Recently Uploaded Notes</h2>
+        <div id="recentNotes" class="notes-grid"></div>
+
+    </section>
+
+    <section id="browse" class="page hidden">
+
+        <h1>Browse Study Materials</h1>
+
+        <div class="filters">
+            <input type="text" id="search"
+                   placeholder="Search notes or subjects..."
+                   oninput="renderNotes()">
+
+            <select id="branchFilter" onchange="renderNotes()">
+                <option value="">All Branches</option>
+                <option>AIML</option>
+                <option>Computer Engineering</option>
+                <option>Information Technology</option>
+                <option>Mechanical</option>
+                <option>Civil</option>
+                <option>ENTC</option>
+            </select>
+
+            <select id="semesterFilter" onchange="renderNotes()">
+                <option value="">All Semesters</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+            </select>
+
+            <select id="typeFilter" onchange="renderNotes()">
+                <option value="">All Materials</option>
+                <option>Notes</option>
+                <option>Question Bank</option>
+                <option>Previous Year Paper</option>
+                <option>Lab Manual</option>
+            </select>
+        </div>
+
+        <div id="notesList" class="notes-grid"></div>
+
+    </section>
+
+    <section id="upload" class="page hidden">
+
+        <h1>Upload Study Material</h1>
+
+        <form id="uploadForm">
+
+            <label>Student Name</label>
+            <input id="studentName" required>
+
+            <label>Note Title</label>
+            <input id="noteTitle" required>
+
+            <label>Branch</label>
+            <select id="branch" required>
+                <option>AIML</option>
+                <option>Computer Engineering</option>
+                <option>Information Technology</option>
+                <option>Mechanical</option>
+                <option>Civil</option>
+                <option>ENTC</option>
+            </select>
+
+            <label>Semester</label>
+            <select id="semester" required>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+            </select>
+
+            <label>Subject</label>
+            <input id="subject" required>
+
+            <label>Material Type</label>
+            <select id="materialType">
+                <option>Notes</option>
+                <option>Question Bank</option>
+                <option>Previous Year Paper</option>
+                <option>Lab Manual</option>
+            </select>
+
+            <label>Description</label>
+            <textarea id="description" rows="4"></textarea>
+
+            <label>Select File (Maximum 2 MB)</label>
+            <input type="file" id="noteFile"
+                   accept=".pdf,.docx,.png,.jpg,.jpeg" required>
+
+            <button type="submit">Upload Notes</button>
+
+        </form>
+
+    </section>
+
+    <section id="saved" class="page hidden">
+        <h1>Saved Notes</h1>
+        <div id="savedList" class="notes-grid"></div>
+    </section>
+
+    <footer>
+        CampusNotes © 2026 | Team Collaborative Assignment
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
